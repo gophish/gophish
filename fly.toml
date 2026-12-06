@@ -1,0 +1,25 @@
+app = "gophish-VmaaH67" 
+primary_region = "iad"
+
+[build]
+  image = "gophish/gophish:latest"
+
+[env]
+  GOPHISH_INITIAL_ADMIN_PASSWORD = "tre&$BU:4"
+
+[mounts]
+  source = "gophish_data"
+  destination = "/opt/gophish/data"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[services]]
+  internal_port = 3333
+  protocol = "tcp"
+  [[services.ports]]
+    port = 3333
