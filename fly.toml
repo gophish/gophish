@@ -1,0 +1,36 @@
+# fly.toml app configuration file generated for gophish-idgkuw on 2026-12-06T14:15:54Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'gophish-idgkuw'
+primary_region = 'iad'
+
+[build]
+  image = 'gophish/gophish:latest'
+
+[env]
+  GOPHISH_INITIAL_ADMIN_PASSWORD = 'tre&$BU:4'
+
+[[mounts]]
+  source = 'gophish_data'
+  destination = '/opt/gophish/data'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[services]]
+  protocol = 'tcp'
+  internal_port = 3333
+
+  [[services.ports]]
+    port = 3333
+
+[[vm]]
+  memory = '256mb'
+  cpu_kind = 'shared'
+  cpus = 1
